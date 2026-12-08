@@ -68,7 +68,7 @@ export async function handle(req: Request, deps: Deps): Promise<Response> {
   if (!customerName || !job) return reply(400, { error: 'customerName and job are required' });
 
   const raw = await deps.callModel(
-    [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Customer first name: ${customerName}\nJob: ${job}` }],
+    [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Customer name: ${customerName}\nJob: ${job}` }],
     MAX_TOKENS,
   );
   const draft = validateDraft(raw);
