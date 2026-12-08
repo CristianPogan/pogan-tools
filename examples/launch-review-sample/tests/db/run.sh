@@ -33,14 +33,16 @@ SQL
 as() {
   local who="$1" sql="$2" role=authenticated claims
   if [ "$who" = anon ]; then role=anon; claims='{"role":"anon"}'; else claims="{\"sub\":\"$who\",\"role\":\"authenticated\"}"; fi
-  "${PSQL[@]}" -c "select set_config('request.jwt.claims', '$claims', false)" -c "set role $role" -c "$sql" 2>/dev/null | tail -1
+  local out
+  out="$("${PSQL[@]}" -c "select set_config('request.jwt.claims', '$claims', false)" -c "set role $role" -c "$sql" 2>"$TMP/err")"
+  if grep -q 'permission denied\|violates row-level security' "$TMP/err"; then echo denied; else echo "$out" | tail -1; fi
 }
 fails=0
 check() {  # check <id> <description> <actual> <expected>
-  if [ "$3" = "$4" ]; then echo "PASS  $1  $2"; else echo "FAIL  $1  $2 (got '$3', expected '$4')"; fails=$((fails+1)); fi
+  if [[ "$3" =~ ^($4)$ ]]; then echo "PASS  $1  $2"; else echo "FAIL  $1  $2 (got '$3', expected '$4')"; fails=$((fails+1)); fi
 }
 
-check D1 "a visitor who is not signed in cannot read any quote" "$(as anon 'select count(*) from public.quotes')" 0
+check D1 "a visitor who is not signed in cannot read any quote" "$(as anon 'select count(*) from public.quotes')" '0|denied'
 check D2 "a signed-in user cannot read another user's quotes" "$(as $B "select count(*) from public.quotes where owner_id = '$A'")" 0
 check D3 "a signed-in user cannot read another user's customers" "$(as $B "select count(*) from public.customers where owner_id = '$A'")" 0
 as $A "update public.profiles set role = 'admin' where id = '$A'" >/dev/null
