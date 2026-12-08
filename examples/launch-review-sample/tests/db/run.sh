@@ -54,4 +54,11 @@ as $B "insert into storage.objects (bucket_id, name) values ('signed-quotes', '$
 check D8 "a user cannot upload into another user's quote folder" "$("${PSQL[@]}" -c "select count(*) from storage.objects where name = '$Q/planted.pdf'")" 0
 check D9 "a user cannot read another user's signed quote file" "$(as $B "select count(*) from storage.objects where name = '$Q/signed.pdf'")" 0
 check D10 "the owner can still read their own quote" "$(as $A 'select count(*) from public.quotes')" 1
+if "${PSQL[@]}" -c "select to_regclass('public.ai_usage') is not null" | grep -q t; then
+  "${PSQL[@]}" -c "insert into public.ai_usage (user_id) values ('$A')" >/dev/null
+  as $A "delete from public.ai_usage" >/dev/null
+  check D11 "a user cannot delete their own AI usage to reset the daily limit" "$("${PSQL[@]}" -c "select count(*) from public.ai_usage where user_id = '$A'")" 1
+else
+  echo "FAIL  D11  there is no record of AI use, so there is nothing to limit"; fails=$((fails+1))
+fi
 exit $((fails > 0))
