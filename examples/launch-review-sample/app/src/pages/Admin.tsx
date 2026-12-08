@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
-import { supabaseAdmin } from '../lib/supabaseAdmin';
+import { supabase } from '../lib/supabase';
 
+// Reads with the signed-in admin's own session. The database decides what an admin may see
+// (public.is_admin() in the row level security policies), not this page.
 export default function Admin() {
   const [rows, setRows] = useState<any[]>([]);
   useEffect(() => {
-    supabaseAdmin.from('quotes').select('*, profiles(email)').then(({ data }) => setRows(data ?? []));
+    supabase.from('quotes').select('*, profiles(email)').then(({ data }) => setRows(data ?? []));
   }, []);
   return (
     <section>
