@@ -1,0 +1,42 @@
+== Code and bundle (tests/static.sh)
+FAIL  S1  no .env file tracked in git (check 1)
+        .env
+FAIL  S2  no secret key named in front-end code or front-end env (check 2)
+        src/lib/ai.ts:7:      Authorization: `Bearer ${import.meta.env.VITE_OPENAI_API_KEY}`,
+        src/lib/supabaseAdmin.ts:6:  import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY
+        .env:3:VITE_SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIiwibm90ZSI6IkVYQU1QTEUgT05MWSwgTk9UIEEgUkVBTCBLRVkifQ.EXAMPLE_SIGNATURE_NOT_REAL
+        .env:4:VITE_OPENAI_API_KEY=sk-example-not-a-real-key-0000000000000000
+FAIL  S3  no AI provider called from the browser (check 2)
+        src/lib/ai.ts:3:  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+FAIL  S4  model output is never rendered as raw HTML (check 8)
+        src/pages/Quotes.tsx:38:          <div dangerouslySetInnerHTML={{ __html: q.body_html }} />
+FAIL  S5  no personal data written to the browser console (check 11)
+        src/App.tsx:12:      console.log('signed in user', data.user);
+        src/pages/Quotes.tsx:19:    console.log('saving quote', quote);
+FAIL  S6  no blanket AI coding tool approvals (check 15)
+        .claude/settings.json:4:      "Bash(*)",
+        .claude/settings.json:5:      "Bash(git push:*)",
+        .claude/settings.json:6:      "Bash(supabase db push:*)"
+FAIL  S7  a written way to rotate keys and roll back (check 15)
+        RUNBOOK.md missing
+FAIL  S8  .env is in .gitignore (check 15)
+        .env not in .gitignore
+FAIL  S9  the built app the browser downloads holds no secret key (check 2)
+        dist/assets/index-<hash>.js
+
+== Database rules (tests/db/run.sh)
+FAIL  D1  a visitor who is not signed in cannot read any quote (got '1', expected '0')
+FAIL  D2  a signed-in user cannot read another user's quotes (got '1', expected '0')
+FAIL  D3  a signed-in user cannot read another user's customers (got '1', expected '0')
+FAIL  D4  a user cannot make themselves admin (got 'admin', expected 'member')
+PASS  D5  an admin can read every quote
+FAIL  D6  the signed-quotes bucket is private (got 't', expected 'f')
+FAIL  D7  uploads are limited by size and file type (got 'f', expected 't')
+FAIL  D8  a user cannot upload into another user's quote folder (got '1', expected '0')
+PASS  D9  a user cannot read another user's signed quote file
+PASS  D10  the owner can still read their own quote
+
+== AI edge function (tests/edge/draft-quote.test.ts)
+FAIL  E1-E8  there is no server-side function: the AI is called from the browser
+
+SOME CHECKS FAIL
