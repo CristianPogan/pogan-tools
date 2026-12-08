@@ -18,6 +18,12 @@ Made by [Cristian Pogan](https://www.pogan-cristian.com/?utm_source=github&utm_m
 
 A new skill ships about every two weeks. Watch the repo (top right) to hear about each one.
 
+## Examples
+
+| Example | What it shows |
+|---|---|
+| [launch-review-sample](examples/launch-review-sample) | A full launch review of a fictional Lovable-style app: ranked findings, each fix as a commit, and tests that fail before and pass after (25 of 28 failing, then 28 of 28 passing) |
+
 ## Install a skill
 
 Skills are folders of instructions that Claude Code loads when they fit the task.

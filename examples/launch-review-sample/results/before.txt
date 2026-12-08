@@ -25,7 +25,7 @@ FAIL  S9  the built app the browser downloads holds no secret key (check 2)
         dist/assets/index-<hash>.js
 
 == Database rules (tests/db/run.sh)
-FAIL  D1  a visitor who is not signed in cannot read any quote (got '1', expected '0')
+FAIL  D1  a visitor who is not signed in cannot read any quote (got '1', expected '0|denied')
 FAIL  D2  a signed-in user cannot read another user's quotes (got '1', expected '0')
 FAIL  D3  a signed-in user cannot read another user's customers (got '1', expected '0')
 FAIL  D4  a user cannot make themselves admin (got 'admin', expected 'member')
@@ -35,6 +35,7 @@ FAIL  D7  uploads are limited by size and file type (got 'f', expected 't')
 FAIL  D8  a user cannot upload into another user's quote folder (got '1', expected '0')
 PASS  D9  a user cannot read another user's signed quote file
 PASS  D10  the owner can still read their own quote
+FAIL  D11  there is no record of AI use, so there is nothing to limit
 
 == AI edge function (tests/edge/draft-quote.test.ts)
 FAIL  E1-E8  there is no server-side function: the AI is called from the browser

@@ -1,0 +1,35 @@
+== Code and bundle (tests/static.sh)
+PASS  S1  no .env file tracked in git (check 1)
+PASS  S2  no secret key named in front-end code or front-end env (check 2)
+PASS  S3  no AI provider called from the browser (check 2)
+PASS  S4  model output is never rendered as raw HTML (check 8)
+PASS  S5  no personal data written to the browser console (check 11)
+PASS  S6  no blanket AI coding tool approvals (check 15)
+PASS  S7  a written way to rotate keys and roll back (check 15)
+PASS  S8  .env is in .gitignore (check 15)
+PASS  S9  the built app the browser downloads holds no secret key (check 2)
+
+== Database rules (tests/db/run.sh)
+PASS  D1  a visitor who is not signed in cannot read any quote
+PASS  D2  a signed-in user cannot read another user's quotes
+PASS  D3  a signed-in user cannot read another user's customers
+PASS  D4  a user cannot make themselves admin
+PASS  D5  an admin can read every quote
+PASS  D6  the signed-quotes bucket is private
+PASS  D7  uploads are limited by size and file type
+PASS  D8  a user cannot upload into another user's quote folder
+PASS  D9  a user cannot read another user's signed quote file
+PASS  D10  the owner can still read their own quote
+PASS  D11  a user cannot delete their own AI usage to reset the daily limit
+
+== AI edge function (tests/edge/draft-quote.test.ts)
+✔ E1 rejects a request with no sign-in (check 4)
+✔ E2 rejects an invalid token (check 4)
+✔ E3 stops a user over the daily limit (check 7)
+✔ E4 caps the model output size (check 7)
+✔ E5 saves a valid quote as structured data, with no HTML (check 8)
+✔ E6 refuses model output that is not the agreed shape (check 8)
+✔ E7 the job text cannot change who owns the quote (check 9)
+✔ E8 only the app's own website may call it (CORS)
+
+ALL CHECKS PASS
