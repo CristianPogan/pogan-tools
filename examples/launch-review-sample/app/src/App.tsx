@@ -9,7 +9,6 @@ export default function App() {
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
-      console.log('signed in user', data.user);
       if (!data.user) return;
       const { data: profile } = await supabase.from('profiles').select('role').eq('id', data.user.id).single();
       setRole(profile?.role ?? null);
@@ -20,6 +19,7 @@ export default function App() {
     <main>
       <nav>
         <Link to="/">Quotes</Link>
+        {/* Showing the link is only a convenience: the database decides what an admin can read (fix 2). */}
         {role === 'admin' && <Link to="/admin">Admin</Link>}
       </nav>
       <Routes>
